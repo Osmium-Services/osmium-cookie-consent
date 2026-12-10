@@ -28,6 +28,7 @@
     color: #ff9955;
     border-bottom: none;
     background: transparent;
+    text-decoration: underline;
 }
 .site-overlay-dialog p a:hover {
     color: #ff9955;

@@ -20,28 +20,6 @@ use Osmium\Services\CookieConsent\Models\CookieConsentConfig;
 class CookieConsentController extends AdminController
 {
     private const CONFIG_FILE_PATH = 'app/config/services/cookie-consent.json.php';
-    private const DEFAULT_CONFIG = <<<'JSON'
-        <?php exit(); ?>
-        {
-            "cookieConsent": {
-                "enabled": false,
-                "cookieName": "osmium_cookie_consent",
-                "privacyUrl": "/privacy",
-                "colors": {
-                    "accent": "#0d6efd",
-                    "modalBg": "#1a1a1a"
-                },
-                "copy": {
-                    "bannerText": "We use cookies to run this site and, with your consent, to measure site usage. See our <a href=\"{privacyUrl}\">Privacy Notice</a> for details.",
-                    "statusText": "Cookies are currently {status}. See our <a href=\"{privacyUrl}\">Privacy Notice</a> for details.",
-                    "acceptLabel": "Accept",
-                    "rejectLabel": "Reject",
-                    "ribbonAriaLabel": "View cookie consent status",
-                    "ribbonTitle": "Cookie preferences"
-                }
-            }
-        }
-        JSON;
 
     public function index(): void
     {
@@ -200,7 +178,7 @@ class CookieConsentController extends AdminController
         $page = PAGES[$slug] ?? null;
         if (!$page) return $url;
 
-        return '/' . $page['url'] . '/ - ' . ($page['title'] ?? '');
+        return '/' . $page['url'] . '/ - ' . $page['title'];
     }
 
     /**

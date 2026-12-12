@@ -116,6 +116,7 @@ class CookieConsentController extends AdminController
         $this->redirect('settings/cookie-consent/');
     }
 
+    /** @param array<string, mixed> $cookieConsent */
     private function saveConfig(array $cookieConsent): void
     {
         $configExists = \file_exists(self::CONFIG_FILE_PATH);
@@ -140,6 +141,8 @@ class CookieConsentController extends AdminController
      * Pages available to link the Privacy Notice to, same filtering as
      * Menus'/the legacy Settings page's picker (skip deleted and
      * admin-internal pages).
+     *
+     * @return list<array<string, mixed>>
      */
     private function fetchPagesForDropdown(): array
     {
@@ -152,6 +155,10 @@ class CookieConsentController extends AdminController
         return $pages;
     }
 
+    /**
+     * @param array<string, mixed> $route
+     * @return array<string, mixed>|null
+     */
     private function routeToPageOption(array $route): ?array
     {
         $isAdminRoute = isset($route['id']) && (int) $route['id'] >= OsmiumAdmin::ADMIN_PAGE_ID_THRESHOLD;
@@ -185,6 +192,9 @@ class CookieConsentController extends AdminController
      * CookieConsentConfig::get() returns nested stdClass objects; the
      * controller/view work with plain arrays throughout, matching how
      * every other settings page's $admin['config'] is shaped.
+     *
+     * @param array<string, mixed> $config
+     * @return array<string, mixed>
      */
     private function configToArray(array $config): array
     {

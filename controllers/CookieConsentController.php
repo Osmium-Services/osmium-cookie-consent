@@ -198,7 +198,10 @@ class CookieConsentController extends AdminController
      */
     private function configToArray(array $config): array
     {
-        return \json_decode(\json_encode($config), associative: true);
+        $encoded = \json_encode($config);
+        if ($encoded === false) return [];
+
+        return \json_decode($encoded, associative: true);
     }
 
     private function isPost(): bool

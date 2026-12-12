@@ -14,7 +14,7 @@ namespace Osmium\Services\CookieConsent\Models;
  */
 class CookieConsentConfig
 {
-    private static ?object $config = null;
+    private static ?\stdClass $config = null;
     private static string $configPath = 'app/config/services/cookie-consent.json.php';
 
     /**
@@ -22,7 +22,7 @@ class CookieConsentConfig
      * installing this service stays inert until someone visits its settings
      * page and enables it.
      */
-    public static function get(): object
+    public static function get(): \stdClass
     {
         $configLoaded = self::$config !== null;
         if ($configLoaded) return self::$config;
@@ -35,7 +35,7 @@ class CookieConsentConfig
             return self::$config;
         }
 
-        $content = \file_get_contents($configFile);
+        $content = \file_get_contents($configFile) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -57,7 +57,7 @@ class CookieConsentConfig
         self::$config = null;
     }
 
-    private static function defaults(): object
+    private static function defaults(): \stdClass
     {
         return (object) [
             'enabled' => false,
